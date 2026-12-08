@@ -280,10 +280,10 @@ func TestGetMetadataICOLarge(t *testing.T) {
 }
 
 func TestGetMetadataRealHeroPNG(t *testing.T) {
-	// Use the existing hero.png asset in the project
+	// Any replacement artwork can serve as this fixture if it matches the metadata assertions below.
 	path := filepath.Join("..", "..", "assets", "hero.png")
 	if _, err := os.Stat(path); err != nil {
-		t.Skip("hero.png not found:", err)
+		t.Fatalf("cannot access %s: %v", path, err)
 	}
 	meta := GetMetadata(path)
 	if meta == nil {
